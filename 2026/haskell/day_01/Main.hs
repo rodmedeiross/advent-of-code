@@ -35,7 +35,9 @@ main :: IO ()
 main = do
   content <- readFile "input.txt"
   -- let content = testInput
-  let res = product $ take 3 [fst x | x <- sortOn (Down . snd) $ Map.toList $ Map.fromListWith (+) [(x, 1) | x <- listNum content]]
+  let res = product 
+    $ take 3 [fst x | x <- sortOn (Down . snd) 
+    $ Map.toList $ Map.fromListWith (+) [(x, 1) | x <- listNum content]]
   let res2 = product $ take 3 [fst x | x <- sortOn snd $ Map.toList $ Map.fromListWith (+) [(x, 1) | x <- listNum content]]
   print res
   print res2
